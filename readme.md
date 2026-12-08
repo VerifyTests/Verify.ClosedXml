@@ -182,7 +182,7 @@ Characters of a sheet name that a file name cannot hold are replaced with `-`: a
 [Test]
 public Task VerifyExcelStream()
 {
-    var stream = new MemoryStream(File.ReadAllBytes("sample.xlsx"));
+    var stream = new MemoryStream(ProjectFiles.sample_xlsx.ReadAllBytes());
     return Verify(stream, "xlsx");
 }
 ```
@@ -228,7 +228,7 @@ An xlsx can be a named target of a verification, the way an attachment of a mail
 [Test]
 public Task NamedTarget()
 {
-    var stream = new MemoryStream(File.ReadAllBytes("sample.xlsx"));
+    var stream = new MemoryStream(ProjectFiles.sample_xlsx.ReadAllBytes());
     return Verify(new Target("xlsx", stream, "Attachment1"));
 }
 ```
