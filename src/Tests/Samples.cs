@@ -78,7 +78,7 @@ public class Samples
     [Test]
     public Task VerifyExcelStream()
     {
-        var stream = new MemoryStream(File.ReadAllBytes("sample.xlsx"));
+        var stream = new MemoryStream(ProjectFiles.sample_xlsx.ReadAllBytes());
         return Verify(stream, "xlsx");
     }
 
@@ -107,7 +107,7 @@ public class Samples
     [Test]
     public Task NamedTarget()
     {
-        var stream = new MemoryStream(File.ReadAllBytes("sample.xlsx"));
+        var stream = new MemoryStream(ProjectFiles.sample_xlsx.ReadAllBytes());
         return Verify(new Target("xlsx", stream, "Attachment1"));
     }
 

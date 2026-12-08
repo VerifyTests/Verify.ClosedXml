@@ -15,7 +15,7 @@ public class ConvertExcelSnapshots
             File.Delete(file);
         }
 
-        ExcelRender.Convert(Path.Combine(directory, "sample.xlsx"));
+        ExcelRender.Convert(ProjectFiles.sample_xlsx.FullPath);
         var excelFiles = Directory.EnumerateFiles(directory, "*.verified.xlsx").ToList();
         foreach (var file in excelFiles)
         {
